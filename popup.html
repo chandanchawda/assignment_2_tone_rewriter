@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tone Rewriter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-row">
+        <div class="logo-mark">🎨</div>
+        <div>
+          <h1>Tone Rewriter</h1>
+          <p class="tagline">Powered by Gemini Flash 2.0</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- API Key -->
+    <section class="section api-section">
+      <label>Gemini API Key</label>
+      <div class="key-row">
+        <input type="password" id="apiKeyInput" placeholder="Paste your API key here..." />
+        <button id="saveKeyBtn">Save</button>
+      </div>
+      <p class="hint">Free key → <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com</a></p>
+    </section>
+
+    <!-- How to Use -->
+    <section class="section how-to">
+      <h2>How to Use</h2>
+      <div class="step"><span class="step-num">1</span> Select any text on a webpage</div>
+      <div class="step"><span class="step-num">2</span> Right-click → "🎨 Rewrite Tone"</div>
+      <div class="step"><span class="step-num">3</span> Pick a tone → get the rewrite!</div>
+      <div class="shortcut">💡 Shortcut: <kbd>Alt</kbd> + <kbd>T</kbd> after selecting text</div>
+    </section>
+
+    <!-- Quick Rewrite Box -->
+    <section class="section rewrite-section">
+      <h2>Quick Rewrite</h2>
+      <textarea id="inputText" rows="3" placeholder="Type or paste text to rewrite..."></textarea>
+
+      <div class="tone-selector">
+        <label>Tone:</label>
+        <div class="tone-chips" id="toneChips">
+          <button class="chip active" data-tone="professional">💼 Professional</button>
+          <button class="chip" data-tone="casual">😎 Casual</button>
+          <button class="chip" data-tone="friendly">🤝 Friendly</button>
+          <button class="chip" data-tone="assertive">💪 Assertive</button>
+          <button class="chip" data-tone="diplomatic">🕊️ Diplomatic</button>
+          <button class="chip" data-tone="humorous">😄 Humorous</button>
+          <button class="chip" data-tone="empathetic">💛 Empathetic</button>
+          <button class="chip" data-tone="concise">✂️ Concise</button>
+        </div>
+      </div>
+
+      <button id="rewriteBtn" class="btn-rewrite" disabled>Rewrite</button>
+
+      <!-- Result -->
+      <div id="resultBox" class="result-box hidden">
+        <div class="result-label">Rewritten</div>
+        <div id="resultText" class="result-text"></div>
+        <div class="result-actions">
+          <button id="copyResult" class="btn-sm">📋 Copy</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

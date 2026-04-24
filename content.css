@@ -1,0 +1,224 @@
+/* ========================================
+   Tone Rewriter — Injected Page Styles
+   Floating picker & result panels
+   ======================================== */
+
+#tone-rewriter-picker,
+#tone-rewriter-result {
+  position: absolute;
+  z-index: 2147483647;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e8e6e3;
+  background: #1a1a2e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  animation: trSlideIn 0.25s ease-out;
+}
+
+#tone-rewriter-picker { width: 310px; }
+#tone-rewriter-result { width: 380px; }
+
+@keyframes trSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Header ---- */
+.tr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tr-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.tr-close {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: 6px;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tr-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* ---- Preview ---- */
+.tr-preview {
+  padding: 8px 14px;
+  font-size: 11.5px;
+  color: #8b8b9e;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-style: italic;
+  max-height: 50px;
+  overflow: hidden;
+}
+
+/* ---- Tone Grid ---- */
+.tr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px;
+}
+
+.tr-tone-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
+  color: #d0cec8;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tr-tone-btn:hover {
+  background: rgba(108, 92, 231, 0.15);
+  border-color: rgba(108, 92, 231, 0.4);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.tr-tone-icon { font-size: 15px; }
+
+.tr-tone-label {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* ---- Loading ---- */
+.tr-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  color: #a0a0b8;
+  font-size: 12.5px;
+  grid-column: 1 / -1;
+}
+
+.tr-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(108, 92, 231, 0.2);
+  border-top-color: #6c5ce7;
+  border-radius: 50%;
+  animation: trSpin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes trSpin { to { transform: rotate(360deg); } }
+
+/* ---- Error ---- */
+.tr-error {
+  padding: 14px;
+  color: #ff7675;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  grid-column: 1 / -1;
+}
+
+.tr-error-hint {
+  color: #8b8b9e;
+  font-size: 11px;
+}
+
+/* ---- Result ---- */
+.tr-result-box {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tr-result-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #6b6b80;
+  margin-bottom: 4px;
+}
+
+.tr-original-text {
+  font-size: 12px;
+  color: #8b8b9e;
+  line-height: 1.6;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.tr-rewritten {
+  background: rgba(108, 92, 231, 0.06);
+}
+
+.tr-rewritten-text {
+  font-size: 13px;
+  color: #e8e6e3;
+  line-height: 1.6;
+}
+
+/* ---- Action Buttons ---- */
+.tr-actions {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+}
+
+.tr-btn {
+  flex: 1;
+  padding: 7px 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #c0beb8;
+  font-size: 11px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tr-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.tr-copy-btn:hover {
+  background: rgba(108, 92, 231, 0.15);
+  border-color: rgba(108, 92, 231, 0.3);
+}
+
+.tr-replace-btn:hover {
+  background: rgba(0, 184, 148, 0.15);
+  border-color: rgba(0, 184, 148, 0.3);
+}
+
+.tr-retry-btn:hover {
+  background: rgba(253, 203, 110, 0.15);
+  border-color: rgba(253, 203, 110, 0.3);
+}
